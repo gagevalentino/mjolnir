@@ -5,6 +5,8 @@ Project MJOLNIR is an iPhone workout logging app built with SwiftUI and SwiftDat
 You can:
 - Start a workout in Gym Mode.
 - Log sets using voice or typing.
+- See the most recently logged exercise first during an active workout.
+- See inferred muscle-group tags on logged workout progress.
 - Review and save completed workouts.
 - View workout history in Calendar.
 

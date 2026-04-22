@@ -31,13 +31,16 @@ Pass means Xcode produced the app without compile/project errors.
 6. Confirm Bench Press appears with one set.
 7. Type `squat 225 for 3 reps`.
 8. Confirm Squat appears with one set.
-9. Delete one set.
-10. Tap Undo if enabled.
-11. Confirm the set returns.
-12. Tap `End Workout`.
-13. Review workout.
-14. Change workout title.
-15. Tap `Confirm`.
+9. Confirm Squat appears above Bench Press in the Live Workout panel.
+10. Confirm the Workout Progress row for Bench Press shows a Chest muscle tag.
+11. Confirm the Workout Progress row for Squat shows a Quads muscle tag.
+12. Delete one set.
+13. Tap Undo if enabled.
+14. Confirm the set returns.
+15. Tap `End Workout`.
+16. Review workout.
+17. Change workout title.
+18. Tap `Confirm`.
 
 ## Calendar smoke test
 
@@ -73,7 +76,7 @@ Use manual input:
 - `bench press 185 for 5 reps` should add a set.
 - `update last set to 4 reps at 195 pounds` should update the last set.
 - `finish workout` should move the workout into review.
-- `add it` should clarify or reject instead of guessing.
+- `add it` should clarify or reject instead of guessing. If the parser sees no usable exercise/workout data, it should say exactly `get back to work, chief`.
 - `run 20 minutes rpe 7` should log cardio/duration if parser supports it.
 
 ## Asset smoke test

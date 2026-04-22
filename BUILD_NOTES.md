@@ -1,6 +1,6 @@
 # Project MJOLNIR Build Notes
 
-Last updated: 2026-04-21
+Last updated: 2026-04-22
 
 ## Verified build context
 
@@ -16,11 +16,11 @@ Check with:
 xcode-select -p
 ```
 
-Verification snapshot for 2026-04-21:
+Verification snapshot for 2026-04-22:
 
 - `xcode-select -p` returned `/Applications/Xcode.app/Contents/Developer`.
-- A compile build succeeded with `generic/platform=iOS` and `CODE_SIGNING_ALLOWED=NO`.
-- Simulator builds depend on CoreSimulator runtimes being available on the machine.
+- A simulator build succeeded with `generic/platform=iOS Simulator`.
+- Compile-only fallback with `generic/platform=iOS` and `CODE_SIGNING_ALLOWED=NO` remains available when simulator services are unhealthy.
 
 ## First build target
 
@@ -73,7 +73,7 @@ xcodebuild \
 - OpenAI parser exists in `ProjectMJOLNIR/Services/OpenAIWorkoutParsingService.swift`.
 - Default parser model is `gpt-5.4-mini`.
 - The parser checks `OPENAI_API_KEY` from environment first, then falls back to Info.plist/build-setting value.
-- In this current workspace, an `OPENAI_API_KEY` is present in project build settings.
+- Shared project files should never contain a real API key. Keep `OPENAI_API_KEY` empty/disabled in shared scheme files and set it locally in your own Xcode Run scheme environment.
 - If no key is configured, the app falls back to `RuleBasedWorkoutParsingService`.
 - Both parser paths return the same `WorkoutActionBatch` contract and are validated before workout data changes.
 
@@ -99,18 +99,13 @@ xcodebuild \
 - Device signing may need a personal Apple development team selected in Xcode.
 - No formal XCTest target is currently documented in the repo.
 
-## Last verified (2026-04-21)
+## Last verified (2026-04-22)
 
 Commands:
 
 ```sh
 xcode-select -p
+xcodebuild -project ProjectMJOLNIR.xcodeproj -scheme ProjectMJOLNIR -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/mjolnir-derived build
 xcodebuild -project ProjectMJOLNIR.xcodeproj -scheme ProjectMJOLNIR -configuration Debug -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/mjolnir-derived-ios build
 rg -n "makeDefault|configuredFromRuntime|RuleBasedWorkoutParsingService" ProjectMJOLNIR/Services/OpenAIWorkoutParsingService.swift
-```
-
-Optional simulator check command:
-
-```sh
-xcodebuild -project ProjectMJOLNIR.xcodeproj -scheme ProjectMJOLNIR -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/mjolnir-derived build
 ```

@@ -1,0 +1,26 @@
+.DS_Store
+
+# Xcode user and UI state
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Build outputs
+build/
+DerivedData/
+.build/
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Local-only artifacts
+AGENTS.md
+*.mp4
+anatomy diagram.png
+web-preview/

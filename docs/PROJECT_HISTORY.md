@@ -70,6 +70,8 @@ Why this was done:
 - Rule-based fallback keeps the app usable offline and testable without secrets.
 - Both parsers share the same protocol and output contract, so the rest of the app does not care which parser produced the action.
 
+Later parser behavior update: when the parser sees no usable exercise/workout data, it returns the fixed clarification text `get back to work, chief`. Normal missing-detail workout clarifications can still ask a direct question.
+
 ## 6. Active workout editing and undo
 
 Gym Mode gained practical recovery controls:
@@ -108,6 +110,14 @@ Added behavior:
 - Exercise-count badges.
 - Red `0` bubbles for zero-training days.
 
+## 9. Gym Mode live ordering and muscle tags
+
+Gym Mode now keeps the most recently logged exercise at the top of the active Live Workout panel.
+
+Workout Progress rows also show a compact muscle-group tag for each logged set, using the app's existing name-based readiness inference.
+
+Why this matters: during a live workout, the user needs the latest thing they touched near their thumb, and they need to see whether the app tagged the exercise to the expected target muscle.
+
 The intended flow is:
 
 ```text
@@ -116,12 +126,14 @@ Save workout -> Calendar -> tap day -> tap workout -> detail opens -> edit or de
 
 ## 9. Home readiness and assets
 
-Home uses a local anatomy readiness image and marker coordinates. App icon assets were generated from `mjolnirlogo.png` and wired through the asset catalog.
+Home uses a local stripped-down anatomy readiness image and marker coordinates. App icon assets were generated from `mjolnirlogo.png` and wired through the asset catalog.
 
 Important asset names:
 
 - `AnatomyReadiness`
 - `AppIcon`
+
+The Home readiness diagram was later replaced with `ProjectMJOLNIR/newdiagram.png` to remove incorrect baked-in labels and arrows. The app still bundles it through the existing `AnatomyReadiness` asset name, so the SwiftUI image lookup did not need to change.
 
 ## 10. Build verification pattern
 
