@@ -24,3 +24,10 @@ AGENTS.md
 *.mp4
 anatomy diagram.png
 web-preview/
+
+# Local secret files
+.env
+.env.*
+*.secrets
+*.secret
+*.local
