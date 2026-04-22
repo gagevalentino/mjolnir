@@ -31,3 +31,8 @@ web-preview/
 *.secrets
 *.secret
 *.local
+
+# Keep planning/build notes local-only
+docs/
+BUILD_NOTES.md
+.githooks/
